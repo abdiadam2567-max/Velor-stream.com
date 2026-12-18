@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+        <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+                <title>VELORA STREAM - Modern Glass Player & Watch 2026</title>
+                    <meta name="google-site-verification" content="mXbpyBPic7_-8mH1I4-FTdhi0rvlYuW7WNh-ZRfy3Rc" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --white: #ffffff;
+            --pink: #ec4899;
+            --pink-bright: #f43f5e;
+            --pink-soft: #fbcfe8;
+            --brown-dark: #140804;
+            --brown-card: #241008;
+            --brown-mid: #3b1a0c;
+            --glass: rgba(255, 255, 255, 0.12);
+            --glass-strong: rgba(255, 255, 255, 0.22);
+            --glass-border: rgba(255, 255, 255, 0.28);
+            --text-muted: #d6c5be;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--brown-dark);
+            background-image: 
+                radial-gradient(circle at 85% 5%, rgba(236, 72, 153, 0.26) 0%, transparent 45%),
+                radial-gradient(circle at 10% 40%, rgba(59, 26, 12, 0.85) 0%, transparent 60%);
+            color: var(--white);
+            min-height: 100vh;
+            padding-bottom: 50px;
+            overflow-x: hidden;
+        }
+
+        /* Top Glass Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 4%;
+            background: rgba(20, 8, 4, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--glass-border);
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: var(--pink);
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .logo span { color: var(--white); }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 10px;
+            width: 13px;
+            height: 13px;
+            stroke: var(--text-muted);
+        }
+
+        .search-input {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 6px 10px 6px 29px;
+            color: var(--white);
+            font-size: 12px;
+            width: 130px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-input::placeholder { color: var(--text-muted); }
+        .search-input:focus { width: 170px; border-color: var(--pink); background: var(--glass-strong); }
+
+        .btn-upload-top {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            color: var(--brown-dark);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-upload-top:hover { background: var(--pink-soft); }
+
+        /* Category Pills Directly Below Search */
+        .subnav-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 4% 4px 4%;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .subnav-pills::-webkit-scrollbar { display: none; }
+
+        .cat-pill {
+            background: var(--glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 5px 13px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .cat-pill:hover { color: var(--white); border-color: rgba(255, 255, 255, 0.45); background: var(--glass-strong); }
+
+        .cat-pill.active {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.78), rgba(244, 63, 94, 0.72));
+            backdrop-filter: blur(16px);
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.55);
+            box-shadow: 0 4px 16px rgba(236, 72, 153, 0.35);
+        }
+
+        /* AUTO-SLIDING SERIES HERO BANNER */
+        .hero-slider {
+            position: relative;
+            height: 310px;
+            margin: 12px 4% 20px 4%;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+            background: var(--brown-card);
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.03);
+            transition: opacity 0.8s ease, transform 1.1s ease, visibility 0.8s;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            z-index: 2;
+        }
+
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(20, 8, 4, 0.96) 16%, rgba(59, 26, 12, 0.72) 60%, rgba(236, 72, 153, 0.22) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 470px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--pink-soft);
+            margin-bottom: 7px;
+        }
+
+        .hero-title {
+            font-size: 25px;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .hero-meta-line {
+            font-size: 11px;
+            color: var(--pink-soft);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .hero-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .rating-tag {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--pink);
+        }
+
+        .pg-tag {
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-play {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.88), rgba(244, 63, 94, 0.88));
+            backdrop-filter: blur(14px);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 5px 18px rgba(236, 72, 153, 0.35);
+            transition: 0.2s;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(14px);
+            color: var(--white);
+            border: 1px solid var(--glass-border);
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover { background: var(--glass-strong); border-color: rgba(255, 255, 255, 0.45); }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 12px;
+            right: 18px;
+            z-index: 5;
+            display: flex;
+            gap: 6px;
+        }
+
+        .hero-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero-dot.active {
+            width: 20px;
+            background: var(--pink);
+        }
+
+        /* Compact Sections */
+        .section {
+            padding: 0 4%;
+            margin-bottom: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 9px;
+        }
+
+        .section-header h2 {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .section-header h2::before {
+            content: '';
+            width: 3px;
+            height: 13px;
+            background: var(--pink);
+            border-radius: 2px;
+        }
+
+        .row-arrows {
+            display: flex;
+            gap: 5px;
+        }
+
+        .arrow-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .arrow-btn:hover { border-color: var(--pink); background: var(--glass-strong); }
+
+        .row-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            padding: 2px 0;
+        }
+        .row-scroll::-webkit-scrollbar { display: none; }
+
+        /* CLEAN LIVE SPORTS CHANNEL CARDS */
+        .sport-card {
+            min-width: 152px;
+            max-width: 152px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .sport-card:hover { transform: translateY(-3px); border-color: var(--pink); }
+
+        .sport-banner {
+            position: relative;
+            height: 78px;
+            background: linear-gradient(135deg, var(--brown-mid), #2c1020, var(--brown-card));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: var(--pink);
+            color: var(--white);
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            padding: 2px 5px;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+
+        .ch-badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: rgba(20, 8, 4, 0.88);
+            border: 1px solid var(--glass-border);
+            color: var(--white);
+            font-size: 8px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        .sport-ch-code {
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: 0.5px;
+            margin-top: 8px;
+        }
+
+        .sport-info { padding: 7px 8px; }
+
+        .sport-info h4 {
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 2px;
+        }
+
+        .sport-info span {
+            font-size: 9px;
+            color: var(--pink-soft);
+            font-weight: 600;
+            display: block;
+        }
+
+        /* Compact TOP 10 THIS WEEK */
+        .top10-card {
+            display: flex;
+            align-items: flex-end;
+            min-width: 138px;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .top10-card:hover { transform: translateY(-3px); }
+
+        .big-rank {
+            font-size: 88px;
+            font-weight: 900;
+            line-height: 0.78;
+            color: var(--brown-dark);
+            -webkit-text-stroke: 2px var(--pink);
+            user-select: none;
+            margin-right: -12px;
+            z-index: 1;
+        }
+
+        .top10-poster {
+            width: 90px;
+            height: 128px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 2;
+            box-shadow: -6px 3px 16px rgba(0, 0, 0, 0.65);
+            background: var(--brown-card);
+        }
+
+        .top10-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mini-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--brown-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Compact Continue Watching */
+        .cw-card {
+            min-width: 170px;
+            max-width: 170px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .cw-card:hover { transform: translateY(-3px); border-color: var(--pink); }
+
+        .cw-thumb {
+            position: relative;
+            height: 88px;
+            background: var(--brown-card);
+        }
+
+        .cw-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cw-info { padding: 7px 8px; }
+
+        .cw-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .cw-title-row h4 {
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cw-title-row span {
+            font-size: 10px;
+            color: var(--pink-soft);
+            font-weight: 700;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pink), var(--white));
+        }
+
+        /* Compact Poster Cards */
+        .poster-card {
+            min-width: 104px;
+            max-width: 104px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .poster-card:hover { transform: translateY(-3px); }
+
+        .poster-box {
+            position: relative;
+            height: 146px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            background: var(--brown-card);
+            margin-bottom: 5px;
+        }
+
+        .poster-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .rating-pill {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(20, 8, 4, 0.85);
+            backdrop-filter: blur(6px);
+            border: 1px solid var(--glass-border);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--pink-soft);
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .poster-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--white);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .poster-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        /* =========================================================
+           YOUTUBE WATCH PAGE + MODERN GLASS CINEMA PLAYER BAR
+           ========================================================= */
+        #watchPage {
+            display: none;
+            padding: 0 0 50px 0;
+            animation: fadeInYT 0.24s ease;
+        }
+
+        @keyframes fadeInYT {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .yt-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 4%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .btn-back-yt {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            color: var(--white);
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+
+        .btn-back-yt:hover { border-color: var(--pink); background: var(--glass-strong); }
+
+        .video-stage-wrap {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            background: #090301;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .video-stage-wrap.true-fullscreen,
+        .video-stage-wrap:fullscreen,
+        .video-stage-wrap:-webkit-full-screen {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: 100vw !important;
+            max-height: 100vh !important;
+            border-radius: 0 !important;
+            border: none !important;
+            margin: 0 !important;
+            z-index: 99999 !important;
+            background: #050201 !important;
+        }
+
+        .video-stage-wrap.true-fullscreen.landscape-rotated {
+            top: 50% !important;
+            left: 50% !important;
+            right: auto !important;
+            bottom: auto !important;
+            width: 100vh !important;
+            height: 100vw !important;
+            max-width: none !important;
+            max-height: none !important;
+            transform: translate(-50%, -50%) rotate(90deg) !important;
+            transform-origin: center center !important;
+        }
+
+        .video-stage-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .sim-player-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(236, 72, 153, 0.24), transparent 58%),
+                linear-gradient(180deg, rgba(28, 10, 6, 0.95) 0%, rgba(15, 6, 3, 0.99) 100%);
+        }
+
+        .pulse-ring {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(236, 72, 153, 0.28);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 0 24px rgba(236, 72, 153, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 9px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .pulse-ring:hover { transform: scale(1.08); background: var(--pink); }
+
+        .sim-title {
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--white);
+        }
+
+        .sim-sub {
+            font-size: 10px;
+            color: var(--pink-soft);
+            margin-top: 3px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        /* MODERN GLASS CINEMA PLAYER BAR */
+        .player-bar {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(16, 7, 4, 0.92) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 8px 11px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            flex-wrap: nowrap;
+            z-index: 25;
+        }
+
+        .p-btn {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .p-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .p-btn.primary {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.9), rgba(244, 63, 94, 0.88));
+            border-color: rgba(255, 255, 255, 0.45);
+            border-radius: 9px;
+            box-shadow: 0 3px 14px rgba(236, 72, 153, 0.42);
+        }
+
+        .p-bar-wrap {
+            flex: 1;
+            min-width: 42px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .p-bar-fill {
+            height: 100%;
+            width: 35%;
+            background: linear-gradient(90deg, var(--pink), var(--pink-soft));
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.65);
+            border-radius: 99px;
+            transition: width 0.5s linear;
+        }
+
+        .p-time {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 3px 7px;
+            border-radius: 6px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .vol-control {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(14px);
+            padding: 3px 8px 3px 5px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        }
+
+        .vol-slider {
+            width: 44px;
+            accent-color: var(--pink);
+            cursor: pointer;
+            height: 4px;
+        }
+
+        /* Glass Settings Popover Menu */
+        .settings-menu {
+            display: none;
+            position: absolute;
+            bottom: 50px;
+            right: 10px;
+            background: rgba(28, 11, 7, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 11px;
+            padding: 10px;
+            width: 195px;
+            z-index: 40;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+        }
+
+        .settings-menu.open { display: block; }
+
+        .set-group-title {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--pink-soft);
+            margin-bottom: 5px;
+        }
+
+        .set-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .set-opt {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            color: var(--white);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .set-opt.active {
+            background: rgba(236, 72, 153, 0.85);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .yt-details-wrap {
+            padding: 12px 4%;
+        }
+
+        .watch-title {
+            font-size: 17px;
+            font-weight: 900;
+            line-height: 1.25;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .watch-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .yt-action-pills {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            margin-bottom: 14px;
+        }
+        .yt-action-pills::-webkit-scrollbar { display: none; }
+
+        .yt-pill-btn {
+            background: rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            color: var(--white);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .yt-pill-btn.download-pill {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.85), rgba(244, 63, 94, 0.85));
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+
+        .yt-pill-btn:hover { border-color: var(--pink); background: var(--glass-strong); }
+
+        /* GLASS SEASON BUTTONS WITH IMAGES + EPISODE THUMBNAILS */
+        .series-navigator {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .season-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+        }
+        .season-tabs::-webkit-scrollbar { display: none; }
+
+        .season-glass-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            color: var(--white);
+            padding: 5px 11px 5px 6px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .season-glass-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .season-glass-btn.active {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.8), rgba(244, 63, 94, 0.75));
+            border-color: rgba(255, 255, 255, 0.65);
+            box-shadow: 0 6px 18px rgba(236, 72, 153, 0.42);
+        }
+
+        .season-btn-img {
+            width: 30px;
+            height: 22px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .episode-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .ep-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 6px 9px;
+            border-radius: 10px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .ep-item:hover, .ep-item.active {
+            border-color: rgba(255, 255, 255, 0.55);
+            background: rgba(236, 72, 153, 0.26);
+        }
+
+        .ep-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .ep-thumb {
+            width: 58px;
+            height: 36px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            flex-shrink: 0;
+        }
+
+        .ep-num {
+            font-weight: 800;
+            color: var(--pink-soft);
+            margin-right: 4px;
+        }
+
+        .channel-switcher {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            max-height: 115px;
+            overflow-y: auto;
+            margin-bottom: 14px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+        }
+
+        .ch-btn {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            color: var(--white);
+            padding: 4px 9px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .ch-btn.active {
+            background: rgba(236, 72, 153, 0.8);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .yt-next-heading {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: var(--pink-soft);
+            margin-bottom: 10px;
+        }
+
+        .yt-next-item {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+            padding: 7px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .yt-next-item:hover { border-color: var(--pink); background: rgba(255, 255, 255, 0.13); }
+
+        .yt-next-thumb {
+            width: 92px;
+            height: 54px;
+            border-radius: 7px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: var(--brown-card);
+        }
+
+        .yt-next-meta h4 {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 2px;
+        }
+
+        .yt-next-meta span {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Upload Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 5, 2, 0.9);
+            backdrop-filter: blur(16px);
+            justify-content: center;
+            align-items: center;
+            z-index: 300;
+            padding: 14px;
+        }
+
+        .modal-panel {
+            background: linear-gradient(155deg, var(--brown-mid), var(--brown-dark));
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 18px;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 13px;
+            right: 15px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--white);
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .form-field { margin-bottom: 12px; }
+        .form-field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--pink-soft); margin-bottom: 5px; }
+        .form-field input, .form-field select {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            font-size: 12px;
+            outline: none;
+        }
+        .form-field select option { background: var(--brown-dark); }
+
+        .toast-bar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            color: var(--brown-dark);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            border-left: 4px solid var(--pink);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            display: none;
+            z-index: 100000;
+        }
+
+        @media (max-width: 600px) {
+            .hero-slider { height: 280px; }
+            .hero-title { font-size: 21px; }
+            .vol-slider { width: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar" id="mainNavbar">
+        <div class="logo" onclick="returnToHomeView()">VELORA<span>STREAM</span></div>
+        <div class="nav-right">
+            <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search" onkeyup="renderAll()">
+            </div>
+            <button class="btn-upload-top" onclick="openModal('uploadModal')">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Upload
+            </button>
+        </div>
+    </header>
+
+    <!-- YOUTUBE-STYLE DEDICATED WATCH PAGE -->
+    <section id="watchPage">
+        <div class="yt-top-bar">
+            <button class="btn-back-yt" onclick="returnToHomeView()">
+                &larr; Home
+            </button>
+            <span id="watchBadgeLabel" style="font-size: 10px; font-weight: 800; color: var(--pink-soft); text-transform: uppercase;">NOW PLAYING</span>
+        </div>
+
+        <!-- Video Player Stage -->
+        <div class="video-stage-wrap" id="videoStageWrap">
+            <div id="videoStageBody" style="flex:1; display:flex; flex-direction:column;"></div>
+
+            <!-- Settings Popover -->
+            <div class="settings-menu" id="settingsMenu">
+                <div class="set-group-title">Quality (Tayo)</div>
+                <div class="set-options" id="qualityOptions">
+                    <button class="set-opt active" onclick="setQuality('1080p HD', this)">1080p HD</button>
+                    <button class="set-opt" onclick="setQuality('720p', this)">720p</button>
+                    <button class="set-opt" onclick="setQuality('480p', this)">480p</button>
+                </div>
+                <div class="set-group-title">Speed (Xawaaraha)</div>
+                <div class="set-options" id="speedOptions">
+                    <button class="set-opt" onclick="setSpeed(0.75, this)">0.75x</button>
+                    <button class="set-opt active" onclick="setSpeed(1, this)">1x</button>
+                    <button class="set-opt" onclick="setSpeed(1.25, this)">1.25x</button>
+                    <button class="set-opt" onclick="setSpeed(1.5, this)">1.5x</button>
+                </div>
+            </div>
+
+            <!-- Modern Glass Cinema Controls Bar -->
+            <div class="player-bar">
+                <button class="p-btn primary" id="playPauseBtn" onclick="togglePlayPause()">PAUSE</button>
+                <div class="p-bar-wrap"><div class="p-bar-fill" id="progressBarFill"></div></div>
+                <span class="p-time" id="timeDisplay">14:12</span>
+
+                <div class="vol-control">
+                    <button class="p-btn" style="border:none; background:transparent; padding:2px 4px;" id="muteBtn" title="Codka" onclick="toggleMute()">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    </button>
+                    <input type="range" min="0" max="100" value="80" class="vol-slider" id="volumeSlider" oninput="changeVolume(this.value)">
+                </div>
+
+                <button class="p-btn" title="Settings" onclick="toggleSettingsMenu()">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+
+                <button class="p-btn" id="squareFullscreenBtn" title="Full Screen / Jiif-Jiif" onclick="toggleTrueFullscreen()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="8 10 8 8 10 8"/><polyline points="16 10 16 8 14 8"/><polyline points="8 14 8 16 10 16"/><polyline points="16 14 16 16 14 16"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- YouTube Video Title, Info & Glass Action Pills -->
+        <div class="yt-details-wrap">
+            <h2 class="watch-title" id="watchTitle">Title</h2>
+            <p class="watch-sub" id="watchSubtitle">Details</p>
+
+            <div class="yt-action-pills">
+                <button class="yt-pill-btn download-pill" id="watchDownloadBtn">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download
+                </button>
+                <button class="yt-pill-btn" id="watchListBtn">+ Save to List</button>
+                <button class="yt-pill-btn" onclick="showToast('Link copied!')">Share</button>
+            </div>
+
+            <!-- Sports Channel Switcher -->
+            <div id="sportsChannelBox" style="display:none;">
+                <div style="font-size: 10px; font-weight: 800; color: var(--pink-soft); text-transform: uppercase; margin-bottom: 6px;">Live Sports Channels</div>
+                <div class="channel-switcher" id="channelButtons"></div>
+            </div>
+
+            <!-- Series Seasons & Episodes with Images -->
+            <div class="series-navigator" id="seriesNavigatorBox" style="display:none;">
+                <div style="font-size: 10px; font-weight: 800; color: var(--pink-soft); text-transform: uppercase; margin-bottom: 8px;">Seasons & Episodes Sequence</div>
+                <div class="season-tabs" id="seasonTabs"></div>
+                <div class="episode-list" id="episodeList"></div>
+            </div>
+
+            <!-- Up Next -->
+            <div class="yt-next-heading">Up Next</div>
+            <div id="ytUpNextList"></div>
+        </div>
+    </section>
+
+    <!-- MAIN HOME CONTENT -->
+    <div id="homeContent">
+        <div class="subnav-pills" id="subnavPills">
+            <button class="cat-pill active" onclick="filterView('all', this)">Home</button>
+            <button class="cat-pill" onclick="filterView('movie', this)">Movies</button>
+            <button class="cat-pill" onclick="filterView('tv', this)">TV Shows</button>
+            <button class="cat-pill" onclick="filterView('sports', this)">Live Sports</button>
+            <button class="cat-pill" onclick="filterView('mylist', this)">My List</button>
+        </div>
+
+        <section class="hero-slider" id="heroSlider">
+            <div class="hero-dots" id="heroDots"></div>
+        </section>
+
+        <section class="section" id="sec-sports">
+            <div class="section-header">
+                <h2>LIVE SPORTS CHANNELS</h2>
+                <div class="row-arrows">
+                    <button class="arrow-btn" onclick="scrollRow('row-sports', -220)">&lsaquo;</button>
+                    <button class="arrow-btn" onclick="scrollRow('row-sports', 220)">&rsaquo;</button>
+                </div>
+            </div>
+            <div class="row-scroll" id="row-sports"></div>
+        </section>
+
+        <section class="section" id="sec-top10">
+            <div class="section-header">
+                <h2>TOP 10 THIS WEEK</h2>
+                <div class="row-arrows">
+                    <button class="arrow-btn" onclick="scrollRow('row-top10', -220)">&lsaquo;</button>
+                    <button class="arrow-btn" onclick="scrollRow('row-top10', 220)">&rsaquo;</button>
+                </div>
+            </div>
+            <div class="row-scroll" id="row-top10"></div>
+        </section>
+
+        <section class="section" id="sec-cw">
+            <div class="section-header">
+                <h2>CONTINUE WATCHING</h2>
+                <div class="row-arrows">
+                    <button class="arrow-btn" onclick="scrollRow('row-cw', -220)">&lsaquo;</button>
+                    <button class="arrow-btn" onclick="scrollRow('row-cw', 220)">&rsaquo;</button>
+                </div>
+            </div>
+            <div class="row-scroll" id="row-cw"></div>
+        </section>
+
+        <section class="section" id="sec-trending">
+            <div class="section-header">
+                <h2 id="trendingHeading">TRENDING NOW</h2>
+                <div class="row-arrows">
+                    <button class="arrow-btn" onclick="scrollRow('row-trending', -220)">&lsaquo;</button>
+                    <button class="arrow-btn" onclick="scrollRow('row-trending', 220)">&rsaquo;</button>
+                </div>
+            </div>
+            <div class="row-scroll" id="row-trending"></div>
+        </section>
+
+        <div id="individualGenreRowsContainer"></div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-panel">
+            <button class="modal-close" onclick="closeModal('uploadModal')">X</button>
+            <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 12px; text-transform: uppercase;">Upload New Stream</h3>
+            
+            <div class="form-field">
+                <label>Title or Channel Name</label>
+                <input type="text" id="upTitle" placeholder="Enter title or channel">
+            </div>
+
+            <div class="form-field">
+                <label>Category Type</label>
+                <select id="upType">
+                    <option value="Movie">Movie</option>
+                    <option value="TV Show">TV Show</option>
+                    <option value="Live Sport">Live Sport</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Genre Line</label>
+                <select id="upGenre">
+                    <option value="Action">Action</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Adventure">Adventure</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Crime">Crime</option>
+                    <option value="Mystery">Mystery</option>
+                    <option value="Animation">Animation</option>
+                    <option value="Documentary">Documentary</option>
+                    <option value="War">War</option>
+                    <option value="Historical">Historical</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Extra Row (Optional)</label>
+                <select id="upCat">
+                    <option value="genre">Genre Line Only</option>
+                    <option value="trending">Trending Now + Genre Line</option>
+                    <option value="sports">Live Sports</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Poster Image</label>
+                <input type="file" id="upImg" accept="image/*">
+            </div>
+
+            <div class="form-field">
+                <label>Video File (MP4) or Direct URL</label>
+                <input type="file" id="upVid" accept="video/*">
+                <input type="text" id="upVidUrl" placeholder="Or paste direct MP4 / M3U8 link (optional)" style="margin-top: 6px;">
+            </div>
+
+            <button class="btn-play" id="publishBtn" style="width: 100%; justify-content: center; padding: 11px;" onclick="handleUpload()">PUBLISH NOW</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-bar"></div>
+
+    <script src="supabase-config.js"></script>
+    <script>
+        const playSVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
+        const starSVG = `<svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+        const dlSVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+
+        let simTimer = null;
+        let simSeconds = 852;
+        let isPlaying = true;
+        let currentQuality = '1080p HD';
+        let currentSpeed = 1;
+        let isFullScreenActive = false;
+
+        const genreList = [
+            "Action", "Comedy", "Horror", "Romance", "Drama",
+            "Thriller", "Adventure", "Sci-Fi", "Fantasy", "Crime",
+            "Mystery", "Animation", "Documentary", "War", "Historical"
+        ];
+
+        const requestedSportsNames = [
+            "beIN Sports 1", "beIN Sports 2", "beIN Sports 3", "beIN Sports 4",
+            "beIN Sports 5", "beIN Sports 6", "beIN Sports 7", "beIN Sports 8",
+            "beIN Sports 9", "beIN Sports Xtra 1", "beIN Sports Xtra 2",
+            "SuperSport Football", "SuperSport Premier League", "SuperSport LaLiga",
+            "SuperSport Action", "ESPN", "ESPN 2", "ESPN 3",
+            "Sky Sports Football", "Sky Sports Premier League", "Sky Sports Main Event",
+            "Canal+ Sport", "Sport TV", "Fox Sports", "TNT Sports", "DAZN", "FIFA+"
+        ];
+
+        const liveSportsChannels = requestedSportsNames.map((name, idx) => ({
+            ch: `CH ${String(idx + 1).padStart(2, '0')}`,
+            title: name,
+            league: "LIVE HD • 1080p",
+            video: ""
+        }));
+
+        const sampleSeriesSeasons = {
+            1: {
+                img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=300&q=80",
+                episodes: [
+                    { ep: "EP 01", title: "The Signal Begins", dur: "46m", img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=300&q=80", video: "" },
+                    { ep: "EP 02", title: "Beyond the Grid", dur: "44m", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=300&q=80", video: "" },
+                    { ep: "EP 03", title: "Hidden Sector", dur: "49m", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=300&q=80", video: "" },
+                    { ep: "EP 04", title: "Zero Hour", dur: "52m", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=300&q=80", video: "" }
+                ]
+            },
+            2: {
+                img: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=300&q=80",
+                episodes: [
+                    { ep: "EP 01", title: "New Horizon", dur: "48m", img: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=300&q=80", video: "" },
+                    { ep: "EP 02", title: "Shadow Protocol", dur: "45m", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=300&q=80", video: "" },
+                    { ep: "EP 03", title: "Final Convergence", dur: "54m", img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=300&q=80", video: "" }
+                ]
+            },
+            3: {
+                img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=300&q=80",
+                episodes: [
+                    { ep: "EP 01", title: "Awakening Rising", dur: "50m", img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=300&q=80", video: "" },
+                    { ep: "EP 02", title: "Endgame", dur: "57m", img: "https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=300&q=80", video: "" }
+                ]
+            }
+        };
+
+        const heroSlidesData = [
+            {
+                tag: "SERIES • SEASON 1 - 3",
+                title: "COSMIC AWAKENING",
+                meta: "S01:E01 - E04 • S02:E01 - E03 • S03:E01 - E02",
+                desc: "Follow the sequential chapters across Seasons 1 to 3 as ancient orbital tech reshapes humanity.",
+                rating: "9.4",
+                pg: "TV-14",
+                isSeries: true,
+                img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=85",
+                video: ""
+            },
+            {
+                tag: "SERIES • SEASON 1 - 2",
+                title: "SHADOWFALL CHRONICLES",
+                meta: "S01:E01 - E04 • S02:E01 - E03 • Thriller Series",
+                desc: "Every episode uncovers a deeper layer of the syndicate in chronological season order.",
+                rating: "9.6",
+                pg: "TV-MA",
+                isSeries: true,
+                img: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=1200&q=85",
+                video: ""
+            },
+            {
+                tag: "LIVE SPORTS • 27 CHANNELS",
+                title: "BEIN & SUPERSPORT LIVE",
+                meta: "beIN Sports • SuperSport • ESPN • Sky Sports • DAZN",
+                desc: "Switch instantly across 27 live sports channels with high-definition broadcast streaming.",
+                rating: "9.7",
+                pg: "LIVE",
+                isSeries: false,
+                isSport: true,
+                img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=85",
+                video: ""
+            }
+        ];
+
+        let currentSlide = 0;
+        let slideInterval;
+
+        function initHeroSlider() {
+            const slider = document.getElementById('heroSlider');
+            const dotsContainer = document.getElementById('heroDots');
+
+            heroSlidesData.forEach((s, idx) => {
+                const slideDiv = document.createElement('div');
+                slideDiv.className = `hero-slide ${idx === 0 ? 'active' : ''}`;
+                slideDiv.style.backgroundImage = `url('${s.img}')`;
+                slideDiv.innerHTML = `
+                    <div class="hero-gradient"></div>
+                    <div class="hero-content">
+                        <span class="hero-tag">${s.tag}</span>
+                        <h1 class="hero-title">${s.title}</h1>
+                        <div class="hero-meta-line">${s.meta}</div>
+                        <p class="hero-desc">${s.desc}</p>
+                        <div class="hero-badges">
+                            <span class="rating-tag">${starSVG} ${s.rating}</span>
+                            <span class="pg-tag">${s.pg}</span>
+                        </div>
+                        <div class="hero-buttons">
+                            <button class="btn-play" onclick="openWatchPage('${s.title}', '${s.meta}', '${s.video}', null, ${Boolean(s.isSeries)}, ${Boolean(s.isSport)})">${playSVG} ${s.isSport ? 'WATCH LIVE' : 'PLAY SEASONS'}</button>
+                            <button class="btn-secondary" onclick="showToast('Added ${s.title} to My List')">+ MY LIST</button>
+                            <button class="btn-secondary" onclick="downloadFile('${s.title}', '${s.video}')">${dlSVG} DOWNLOAD</button>
+                        </div>
+                    </div>
+                `;
+                slider.insertBefore(slideDiv, dotsContainer);
+
+                const dot = document.createElement('div');
+                dot.className = `hero-dot ${idx === 0 ? 'active' : ''}`;
+                dot.onclick = () => goToSlide(idx);
+                dotsContainer.appendChild(dot);
+            });
+
+            startAutoSlide();
+        }
+
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.hero-dot');
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+
+            clearInterval(slideInterval);
+            startAutoSlide();
+        }
+
+        function startAutoSlide() {
+            slideInterval = setInterval(() => {
+                goToSlide(currentSlide + 1);
+            }, 4500);
+        }
+
+        function buildIndividualGenreRows() {
+            const container = document.getElementById('individualGenreRowsContainer');
+            container.innerHTML = genreList.map(genre => {
+                const slug = genre.toLowerCase().replace(/[^a-z0-9]/g, '');
+                return `
+                    <section class="section genre-row-section" data-genre="${genre}" id="sec-genre-${slug}">
+                        <div class="section-header">
+                            <h2>${genre.toUpperCase()}</h2>
+                            <div class="row-arrows">
+                                <button class="arrow-btn" onclick="scrollRow('row-genre-${slug}', -220)">&lsaquo;</button>
+                                <button class="arrow-btn" onclick="scrollRow('row-genre-${slug}', 220)">&rsaquo;</button>
+                            </div>
+                        </div>
+                        <div class="row-scroll" id="row-genre-${slug}"></div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        const continueWatchingData = [
+            { title: "Echoes of Time", ep: "S02:E04", progress: "75%", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80", video: "", isSeries: true },
+            { title: "Velocity", ep: "Movie", progress: "92%", img: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=500&q=80", video: "", isSeries: false },
+            { title: "Nova Quest", ep: "S01:E03", progress: "40%", img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=500&q=80", video: "", isSeries: true }
+        ];
+
+        const defaultCatalog = [
+            { id: 1, title: "Shadowfall", type: "TV Show", genre: "Thriller", cat: "trending", rating: "9.6", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 2, title: "The Last Frontier", type: "Movie", genre: "Adventure", cat: "trending", rating: "9.4", saved: true, isSeries: false, img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 3, title: "Codebreaker", type: "TV Show", genre: "Mystery", cat: "trending", rating: "9.3", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 4, title: "Beyond Horizon", type: "Movie", genre: "Sci-Fi", cat: "trending", rating: "9.5", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 5, title: "Ember City", type: "TV Show", genre: "Drama", cat: "trending", rating: "9.1", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 6, title: "Night Runner", type: "Movie", genre: "Action", cat: "trending", rating: "9.0", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=400&q=80", video: "" },
+
+            { id: 201, title: "Iron Strike", type: "Movie", genre: "Action", cat: "genre", rating: "9.3", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 202, title: "Apex Strike", type: "TV Show", genre: "Action", cat: "genre", rating: "9.1", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 203, title: "Laugh Factory", type: "Movie", genre: "Comedy", cat: "genre", rating: "8.8", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 204, title: "Weekend Jokes", type: "TV Show", genre: "Comedy", cat: "genre", rating: "8.9", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 205, title: "Midnight Whisper", type: "Movie", genre: "Horror", cat: "genre", rating: "8.7", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 206, title: "Dark Attic", type: "TV Show", genre: "Horror", cat: "genre", rating: "9.0", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 207, title: "Golden Sunset", type: "Movie", genre: "Romance", cat: "genre", rating: "9.0", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 208, title: "Letters in Rain", type: "TV Show", genre: "Romance", cat: "genre", rating: "9.1", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 209, title: "Tears of Dawn", type: "TV Show", genre: "Drama", cat: "genre", rating: "9.2", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 210, title: "Broken Harbor", type: "Movie", genre: "Drama", cat: "genre", rating: "9.0", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 211, title: "The Red Alibi", type: "Movie", genre: "Thriller", cat: "genre", rating: "9.1", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 212, title: "Lost Compass", type: "Movie", genre: "Adventure", cat: "genre", rating: "9.4", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 213, title: "Nebula Core", type: "TV Show", genre: "Sci-Fi", cat: "genre", rating: "9.5", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 214, title: "Realm of Spells", type: "TV Show", genre: "Fantasy", cat: "genre", rating: "9.0", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 215, title: "Case File 404", type: "TV Show", genre: "Crime", cat: "genre", rating: "9.2", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 216, title: "The Glass Key", type: "Movie", genre: "Mystery", cat: "genre", rating: "8.9", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 217, title: "Toon Odyssey", type: "Movie", genre: "Animation", cat: "genre", rating: "9.1", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 218, title: "Real World Files", type: "TV Show", genre: "Documentary", cat: "genre", rating: "9.3", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 219, title: "Frontline Valor", type: "Movie", genre: "War", cat: "genre", rating: "9.2", saved: false, isSeries: false, img: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=400&q=80", video: "" },
+            { id: 220, title: "Dynasty Legacy", type: "TV Show", genre: "Historical", cat: "genre", rating: "9.4", saved: false, isSeries: true, img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=400&q=80", video: "" }
+        ];
+
+        let catalog = [...defaultCatalog];
+        let savedIds = JSON.parse(localStorage.getItem('velora_saved_ids') || '[2]');
+        let currentFilter = 'all';
+
+        function syncSavedState() {
+            catalog.forEach(item => {
+                item.saved = savedIds.includes(item.id);
+            });
+        }
+
+        function applyCategoryFilter(list) {
+            if (currentFilter === 'movie') return list.filter(m => m.type === 'Movie');
+            if (currentFilter === 'tv') return list.filter(m => m.type === 'TV Show');
+            if (currentFilter === 'sports') return list.filter(m => m.type === 'Live Sport');
+            if (currentFilter === 'mylist') return list.filter(m => m.saved);
+            return list;
+        }
+
+        function createPosterCardHTML(m) {
+            return `
+                <div class="poster-card" onclick="openWatchPage('${m.title.replace(/'/g, "\'")}', '${m.genre} • Rating ${m.rating} • HD', '${m.video || ''}', ${m.id}, ${m.isSeries}, false)">
+                    <div class="poster-box">
+                        <span class="rating-pill">${starSVG} ${m.rating}</span>
+                        <img src="${m.img}" alt="${m.title}">
+                        <div class="mini-play">${playSVG}</div>
+                    </div>
+                    <div class="poster-title">${m.title}</div>
+                    <div class="poster-sub">${m.genre}</div>
+                </div>
+            `;
+        }
+
+        function renderAll() {
+            syncSavedState();
+            const q = document.getElementById('searchInput').value.toLowerCase();
+
+            const sportsRow = document.getElementById('row-sports');
+            const uploadedSports = catalog.filter(m => m.cat === 'sports' && m.title.toLowerCase().includes(q)).map((s, idx) => ({
+                ch: `CH ${30 + idx}`,
+                title: s.title,
+                league: `${s.type} • HD`,
+                video: s.video
+            }));
+            const allChannels = [...uploadedSports, ...liveSportsChannels.filter(s => s.title.toLowerCase().includes(q))];
+
+            sportsRow.innerHTML = allChannels.map(sp => `
+                <div class="sport-card" onclick="openWatchPage('${sp.title.replace(/'/g, "\'")}', '${sp.ch} • ${sp.league}', '${sp.video || ''}', null, false, true)">
+                    <div class="sport-banner">
+                        <span class="live-badge">LIVE</span>
+                        <span class="ch-badge">${sp.ch}</span>
+                        <div class="sport-ch-code">${sp.title}</div>
+                    </div>
+                    <div class="sport-info">
+                        <h4>${sp.title}</h4>
+                        <span>${sp.league}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            const top10Row = document.getElementById('row-top10');
+            const topItems = applyCategoryFilter(catalog).filter(m => m.title.toLowerCase().includes(q)).slice(0, 6);
+            top10Row.innerHTML = topItems.map((m, idx) => `
+                <div class="top10-card" onclick="openWatchPage('${m.title.replace(/'/g, "\'")}', 'Top #${idx + 1} This Week • ${m.genre}', '${m.video || ''}', ${m.id}, ${m.isSeries}, false)">
+                    <div class="big-rank">${idx + 1}</div>
+                    <div class="top10-poster">
+                        <img src="${m.img}" alt="${m.title}">
+                        <div class="mini-play">${playSVG}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            const cwRow = document.getElementById('row-cw');
+            cwRow.innerHTML = continueWatchingData.map(item => `
+                <div class="cw-card" onclick="openWatchPage('${item.title}', '${item.ep} • Watched ${item.progress}', '${item.video}', null, ${item.isSeries}, false)">
+                    <div class="cw-thumb">
+                        <img src="${item.img}" alt="${item.title}">
+                        <div class="mini-play">${playSVG}</div>
+                    </div>
+                    <div class="cw-info">
+                        <div class="cw-title-row">
+                            <h4>${item.title}</h4>
+                            <span>${item.progress}</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: ${item.progress}"></div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const trendingContainer = document.getElementById('row-trending');
+            const trendingItems = applyCategoryFilter(catalog).filter(m => m.cat === 'trending' && m.title.toLowerCase().includes(q));
+            trendingContainer.innerHTML = trendingItems.map(m => createPosterCardHTML(m)).join('');
+
+            genreList.forEach(genre => {
+                const slug = genre.toLowerCase().replace(/[^a-z0-9]/g, '');
+                const rowEl = document.getElementById(`row-genre-${slug}`);
+                const secEl = document.getElementById(`sec-genre-${slug}`);
+                if (!rowEl || !secEl) return;
+
+                const matching = applyCategoryFilter(catalog).filter(m => m.genre === genre && m.title.toLowerCase().includes(q));
+                rowEl.innerHTML = matching.map(m => createPosterCardHTML(m)).join('');
+
+                if (currentFilter === 'sports') {
+                    secEl.style.display = 'none';
+                } else if (q.trim() !== '') {
+                    secEl.style.display = matching.length > 0 ? 'block' : 'none';
+                } else {
+                    secEl.style.display = 'block';
+                }
+            });
+
+            renderYtUpNext();
+        }
+
+        function renderYtUpNext() {
+            const box = document.getElementById('ytUpNextList');
+            if (!box) return;
+            box.innerHTML = catalog.slice(0, 6).map(m => `
+                <div class="yt-next-item" onclick="openWatchPage('${m.title.replace(/'/g, "\'")}', '${m.genre} • Rating ${m.rating} • HD', '${m.video || ''}', ${m.id}, ${m.isSeries}, false)">
+                    <img class="yt-next-thumb" src="${m.img}" alt="${m.title}">
+                    <div class="yt-next-meta">
+                        <h4>${m.title}</h4>
+                        <span>${m.type} • ${m.genre} • ${m.rating}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterView(view, el) {
+            currentFilter = view;
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+            if (el) el.classList.add('active');
+
+            document.getElementById('sec-sports').style.display = (view === 'all' || view === 'sports') ? 'block' : 'none';
+            document.getElementById('sec-top10').style.display = view === 'sports' ? 'none' : 'block';
+            document.getElementById('sec-cw').style.display = view === 'all' ? 'block' : 'none';
+            document.getElementById('sec-trending').style.display = view === 'sports' ? 'none' : 'block';
+            document.getElementById('trendingHeading').innerText = view === 'mylist' ? 'MY SAVED LIST' : (view === 'tv' ? 'TV SHOWS SERIES' : 'TRENDING NOW');
+
+            renderAll();
+        }
+
+        function scrollRow(id, amount) {
+            document.getElementById(id).scrollBy({ left: amount, behavior: 'smooth' });
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function startPlayerClock() {
+            clearInterval(simTimer);
+            isPlaying = true;
+            simSeconds = 852;
+            updatePlayerUI();
+            const intervalMs = Math.max(250, Math.round(1000 / currentSpeed));
+            simTimer = setInterval(() => {
+                if (isPlaying) {
+                    simSeconds++;
+                    updatePlayerUI();
+                }
+            }, intervalMs);
+        }
+
+        function updatePlayerUI() {
+            const timeEl = document.getElementById('timeDisplay');
+            const barEl = document.getElementById('progressBarFill');
+            const btnEl = document.getElementById('playPauseBtn');
+            if (timeEl) timeEl.innerText = formatTime(simSeconds);
+            if (barEl) barEl.style.width = `${Math.min(100, ((simSeconds % 100) + 15))}%`;
+            if (btnEl) btnEl.innerText = isPlaying ? 'PAUSE' : 'PLAY';
+        }
+
+        function togglePlayPause() {
+            const vid = document.querySelector('#videoStageBody video');
+            if (vid) {
+                if (vid.paused) {
+                    vid.play();
+                    isPlaying = true;
+                } else {
+                    vid.pause();
+                    isPlaying = false;
+                }
+                updatePlayerUI();
+            } else {
+                isPlaying = !isPlaying;
+                updatePlayerUI();
+            }
+        }
+
+        function toggleMute() {
+            const vid = document.querySelector('#videoStageBody video');
+            const slider = document.getElementById('volumeSlider');
+            if (vid) {
+                vid.muted = !vid.muted;
+                slider.value = vid.muted ? 0 : Math.round(vid.volume * 100);
+            } else {
+                if (Number(slider.value) > 0) {
+                    slider.dataset.prevVol = slider.value;
+                    slider.value = 0;
+                    showToast('Codka waa la damiyay (Muted)');
+                } else {
+                    slider.value = slider.dataset.prevVol || 80;
+                    showToast(`Codka: ${slider.value}%`);
+                }
+            }
+        }
+
+        function changeVolume(val) {
+            const vid = document.querySelector('#videoStageBody video');
+            if (vid) {
+                vid.muted = Number(val) === 0;
+                vid.volume = Number(val) / 100;
+            }
+        }
+
+        function toggleSettingsMenu() {
+            document.getElementById('settingsMenu').classList.toggle('open');
+        }
+
+        function setQuality(qLabel, btnEl) {
+            currentQuality = qLabel;
+            document.querySelectorAll('#qualityOptions .set-opt').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            const qBadge = document.getElementById('stageQualityBadge');
+            if (qBadge) qBadge.innerText = `${currentQuality} • ${currentSpeed}x`;
+            showToast(`Tayada muuqaalka: ${qLabel}`);
+        }
+
+        function setSpeed(rate, btnEl) {
+            currentSpeed = rate;
+            document.querySelectorAll('#speedOptions .set-opt').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            const vid = document.querySelector('#videoStageBody video');
+            if (vid) vid.playbackRate = rate;
+            const qBadge = document.getElementById('stageQualityBadge');
+            if (qBadge) qBadge.innerText = `${currentQuality} • ${currentSpeed}x`;
+            startPlayerClock();
+            showToast(`Xawaaraha: ${rate}x`);
+        }
+
+        async function toggleTrueFullscreen() {
+            const stage = document.getElementById('videoStageWrap');
+            const navbar = document.getElementById('mainNavbar');
+
+            if (!isFullScreenActive) {
+                isFullScreenActive = true;
+                document.body.style.overflow = 'hidden';
+                if (navbar) navbar.style.display = 'none';
+
+                stage.classList.add('true-fullscreen');
+                if (window.innerHeight >= window.innerWidth) {
+                    stage.classList.add('landscape-rotated');
+                }
+
+                try {
+                    if (document.documentElement.requestFullscreen) {
+                        await document.documentElement.requestFullscreen();
+                    } else if (document.documentElement.webkitRequestFullscreen) {
+                        await document.documentElement.webkitRequestFullscreen();
+                    }
+                } catch (e) {}
+
+                try {
+                    if (screen.orientation && screen.orientation.lock) {
+                        await screen.orientation.lock('landscape');
+                    }
+                } catch (e) {}
+
+                showToast('Full Screen & Jiif-Jiif waa furan yahay');
+            } else {
+                exitTrueFullscreen();
+            }
+        }
+
+        async function exitTrueFullscreen() {
+            const stage = document.getElementById('videoStageWrap');
+            const navbar = document.getElementById('mainNavbar');
+
+            isFullScreenActive = false;
+            document.body.style.overflow = '';
+            if (navbar) navbar.style.display = 'flex';
+
+            stage.classList.remove('true-fullscreen');
+            stage.classList.remove('landscape-rotated');
+
+            try {
+                if (document.fullscreenElement || document.webkitFullscreenElement) {
+                    if (document.exitFullscreen) {
+                        await document.exitFullscreen();
+                    } else if (document.webkitExitFullscreen) {
+                        await document.webkitExitFullscreen();
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                if (screen.orientation && screen.orientation.unlock) {
+                    screen.orientation.unlock();
+                }
+            } catch (e) {}
+        }
+
+        window.addEventListener('resize', () => {
+            if (!isFullScreenActive) return;
+            const stage = document.getElementById('videoStageWrap');
+            if (window.innerHeight >= window.innerWidth) {
+                stage.classList.add('landscape-rotated');
+            } else {
+                stage.classList.remove('landscape-rotated');
+            }
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement && isFullScreenActive) {
+                exitTrueFullscreen();
+            }
+        });
+
+        function loadVideoIntoStage(videoUrl, labelText, isLiveSport = false) {
+            clearInterval(simTimer);
+            document.getElementById('settingsMenu').classList.remove('open');
+            const body = document.getElementById('videoStageBody');
+
+            if (videoUrl) {
+                body.innerHTML = `<video src="${videoUrl}" autoplay playsinline controlslist="nodownload"></video>`;
+                const vid = body.querySelector('video');
+                vid.playbackRate = currentSpeed;
+                vid.volume = Number(document.getElementById('volumeSlider').value) / 100;
+                vid.onplay = () => { isPlaying = true; updatePlayerUI(); };
+                vid.onpause = () => { isPlaying = false; updatePlayerUI(); };
+                vid.ontimeupdate = () => {
+                    if (vid.duration) {
+                        const pct = (vid.currentTime / vid.duration) * 100;
+                        const barEl = document.getElementById('progressBarFill');
+                        const timeEl = document.getElementById('timeDisplay');
+                        if (barEl) barEl.style.width = `${pct}%`;
+                        if (timeEl) timeEl.innerText = formatTime(Math.floor(vid.currentTime));
+                    }
+                };
+            } else {
+                const badgeText = isLiveSport ? 'LIVE BROADCAST STREAM' : 'STREAMING ACTIVE';
+                body.innerHTML = `
+                    <div class="sim-player-stage">
+                        <div class="pulse-ring" onclick="togglePlayPause()">${playSVG}</div>
+                        <div class="sim-title">${labelText}</div>
+                        <div class="sim-sub" id="stageQualityBadge">${badgeText} • ${currentQuality} • ${currentSpeed}x</div>
+                    </div>
+                `;
+                startPlayerClock();
+            }
+        }
+
+        function renderSeasonEpisodes(seriesTitle, seasonNum, activeEpIdx = 0) {
+            const tabsBox = document.getElementById('seasonTabs');
+            const listBox = document.getElementById('episodeList');
+            const seasons = Object.keys(sampleSeriesSeasons);
+
+            tabsBox.innerHTML = seasons.map(s => {
+                const sObj = sampleSeriesSeasons[s];
+                return `
+                    <button class="season-glass-btn ${Number(s) === Number(seasonNum) ? 'active' : ''}" onclick="selectSeason('${seriesTitle.replace(/'/g, "\'")}', ${s})">
+                        <img class="season-btn-img" src="${sObj.img}" alt="Season ${s}">
+                        <span>Season ${s}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const currentSeasonObj = sampleSeriesSeasons[seasonNum] || sampleSeriesSeasons[1];
+            const episodes = currentSeasonObj.episodes;
+            listBox.innerHTML = episodes.map((item, idx) => `
+                <div class="ep-item ${idx === activeEpIdx ? 'active' : ''}" onclick="playEpisode('${seriesTitle.replace(/'/g, "\'")}', ${seasonNum}, ${idx})">
+                    <div class="ep-left">
+                        <img class="ep-thumb" src="${item.img}" alt="${item.title}">
+                        <div>
+                            <span class="ep-num">S0${seasonNum}:${item.ep}</span>
+                            <span>${item.title}</span>
+                        </div>
+                    </div>
+                    <span style="color: var(--text-muted); font-size: 10px; flex-shrink:0;">${item.dur}</span>
+                </div>
+            `).join('');
+        }
+
+        function selectSeason(seriesTitle, seasonNum) {
+            renderSeasonEpisodes(seriesTitle, seasonNum, 0);
+            playEpisode(seriesTitle, seasonNum, 0);
+        }
+
+        function playEpisode(seriesTitle, seasonNum, epIdx) {
+            const epData = sampleSeriesSeasons[seasonNum].episodes[epIdx];
+            document.getElementById('watchTitle').innerText = `${seriesTitle} - S0${seasonNum} ${epData.ep}: ${epData.title}`;
+            document.getElementById('watchSubtitle').innerText = `Season ${seasonNum} • ${epData.dur} • ${currentQuality}`;
+            loadVideoIntoStage(epData.video, `${seriesTitle} • S0${seasonNum} ${epData.ep}`, false);
+            document.getElementById('watchDownloadBtn').onclick = () => downloadFile(`${seriesTitle}_S0${seasonNum}_${epData.ep}`, epData.video);
+            renderSeasonEpisodes(seriesTitle, seasonNum, epIdx);
+        }
+
+        function openWatchPage(title, subtitle, videoUrl, id = null, isSeries = false, isSport = false) {
+            document.getElementById('homeContent').style.display = 'none';
+            document.getElementById('watchPage').style.display = 'block';
+            document.getElementById('watchBadgeLabel').innerText = isSport ? 'LIVE SPORTS' : (isSeries ? 'SERIES WATCH' : 'MOVIE WATCH');
+
+            document.getElementById('watchTitle').innerText = title;
+            document.getElementById('watchSubtitle').innerText = subtitle;
+            loadVideoIntoStage(videoUrl, title, isSport);
+
+            const seriesBox = document.getElementById('seriesNavigatorBox');
+            if (isSeries) {
+                seriesBox.style.display = 'block';
+                renderSeasonEpisodes(title, 1, 0);
+            } else {
+                seriesBox.style.display = 'none';
+            }
+
+            const sportsBox = document.getElementById('sportsChannelBox');
+            const chBtns = document.getElementById('channelButtons');
+            if (isSport) {
+                sportsBox.style.display = 'block';
+                chBtns.innerHTML = liveSportsChannels.map(c => `
+                    <button class="ch-btn ${c.title === title ? 'active' : ''}" onclick="switchSportChannel('${c.title.replace(/'/g, "\'")}', '${c.ch} • ${c.league}', '${c.video}')">${c.ch}: ${c.title}</button>
+                `).join('');
+            } else {
+                sportsBox.style.display = 'none';
+            }
+
+            document.getElementById('watchDownloadBtn').onclick = () => downloadFile(title, videoUrl);
+
+            const listBtn = document.getElementById('watchListBtn');
+            if (id) {
+                const movie = catalog.find(m => m.id === id);
+                listBtn.innerText = movie && movie.saved ? 'Saved in List' : '+ Save to List';
+                listBtn.onclick = () => {
+                    if (movie) {
+                        movie.saved = !movie.saved;
+                        if (movie.saved && !savedIds.includes(movie.id)) {
+                            savedIds.push(movie.id);
+                        } else if (!movie.saved) {
+                            savedIds = savedIds.filter(sid => sid !== movie.id);
+                        }
+                        localStorage.setItem('velora_saved_ids', JSON.stringify(savedIds));
+                        listBtn.innerText = movie.saved ? 'Saved in List' : '+ Save to List';
+                        showToast(movie.saved ? `Added "${title}" to My List` : `Removed from My List`);
+                        renderAll();
+                    }
+                };
+            } else {
+                listBtn.onclick = () => showToast(`Added "${title}" to My List`);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function returnToHomeView() {
+            exitTrueFullscreen();
+            clearInterval(simTimer);
+            document.getElementById('videoStageBody').innerHTML = '';
+            document.getElementById('watchPage').style.display = 'none';
+            document.getElementById('homeContent').style.display = 'block';
+        }
+
+        function switchSportChannel(title, sub, videoUrl) {
+            document.getElementById('watchTitle').innerText = title;
+            document.getElementById('watchSubtitle').innerText = sub;
+            loadVideoIntoStage(videoUrl, title, true);
+            document.getElementById('watchDownloadBtn').onclick = () => downloadFile(title, videoUrl);
+            document.querySelectorAll('.ch-btn').forEach(b => {
+                b.classList.toggle('active', b.innerText.includes(title));
+            });
+        }
+
+        // SUPABASE REALTIME & DATABASE INTEGRATION
+        async function loadStreamsFromSupabase() {
+            if (!window.supabaseClient) return;
+            try {
+                const { data, error } = await window.supabaseClient
+                    .from('streams')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+                    console.warn('Supabase fetch warning:', error.message);
+                    return;
+                }
+
+                if (data && data.length > 0) {
+                    const dbItems = data.map(row => ({
+                        id: row.id,
+                        title: row.title,
+                        type: row.type || 'Movie',
+                        genre: row.genre || 'Action',
+                        cat: row.cat || 'genre',
+                        rating: row.rating || '9.5',
+                        saved: savedIds.includes(row.id),
+                        isSeries: row.is_series || row.type === 'TV Show',
+                        img: row.img_url || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80',
+                        video: row.video_url || ''
+                    }));
+                    catalog = [...dbItems, ...defaultCatalog];
+                    renderAll();
+                }
+            } catch (err) {
+                console.warn('Supabase connection fallback:', err);
+            }
+        }
+
+        function subscribeRealtimeStreams() {
+            if (!window.supabaseClient) return;
+            window.supabaseClient
+                .channel('public:streams')
+                .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'streams' }, payload => {
+                    const row = payload.new;
+                    if (!catalog.some(item => item.id === row.id)) {
+                        catalog.unshift({
+                            id: row.id,
+                            title: row.title,
+                            type: row.type || 'Movie',
+                            genre: row.genre || 'Action',
+                            cat: row.cat || 'genre',
+                            rating: row.rating || '9.5',
+                            saved: false,
+                            isSeries: row.is_series || row.type === 'TV Show',
+                            img: row.img_url || 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80',
+                            video: row.video_url || ''
+                        });
+                        renderAll();
+                    }
+                })
+                .subscribe();
+        }
+
+        async function uploadFileToStorage(bucketName, file) {
+            if (!file || !window.supabaseClient) return '';
+            const ext = file.name.split('.').pop();
+            const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
+            const { data, error } = await window.supabaseClient.storage
+                .from(bucketName)
+                .upload(fileName, file, { cacheControl: '3600', upsert: false });
+
+            if (error) {
+                throw error;
+            }
+            const { data: pubData } = window.supabaseClient.storage
+                .from(bucketName)
+                .getPublicUrl(data.path);
+            return pubData.publicUrl;
+        }
+
+        async function handleUpload() {
+            const title = document.getElementById('upTitle').value.trim();
+            const type = document.getElementById('upType').value;
+            const genre = document.getElementById('upGenre').value;
+            const cat = document.getElementById('upCat').value;
+            const imgFile = document.getElementById('upImg').files[0];
+            const vidFile = document.getElementById('upVid').files[0];
+            const directVidUrl = document.getElementById('upVidUrl').value.trim();
+            const btn = document.getElementById('publishBtn');
+
+            if (!title) return showToast('Fadlan geli magaca filimka ama kanaalka');
+
+            btn.disabled = true;
+            btn.innerText = 'UPLOADING...';
+            showToast('Waxaa loo dirayaa Supabase Cloud...');
+
+            let imgUrl = 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=400&q=80';
+            let vidUrl = directVidUrl;
+
+            try {
+                if (imgFile) {
+                    imgUrl = await uploadFileToStorage('posters', imgFile);
+                }
+                if (vidFile) {
+                    vidUrl = await uploadFileToStorage('videos', vidFile);
+                }
+
+                const newRecord = {
+                    title: title,
+                    type: type,
+                    genre: genre,
+                    cat: cat,
+                    rating: '9.7',
+                    is_series: type === 'TV Show',
+                    img_url: imgUrl,
+                    video_url: vidUrl
+                };
+
+                const { data, error } = await window.supabaseClient
+                    .from('streams')
+                    .insert([newRecord])
+                    .select()
+                    .single();
+
+                if (error) throw error;
+
+                catalog.unshift({
+                    id: data.id,
+                    title: data.title,
+                    type: data.type,
+                    genre: data.genre,
+                    cat: data.cat,
+                    rating: data.rating,
+                    saved: false,
+                    isSeries: data.is_series,
+                    img: data.img_url,
+                    video: data.video_url
+                });
+
+                renderAll();
+                closeModal('uploadModal');
+                document.getElementById('upTitle').value = '';
+                document.getElementById('upImg').value = '';
+                document.getElementById('upVid').value = '';
+                document.getElementById('upVidUrl').value = '';
+                showToast(`Si guul ah ayaa online loogu daabacay "${title}"!`);
+            } catch (err) {
+                console.error('Upload error:', err);
+                // Fallback local preview if bucket/table isn't created yet
+                const fallbackImg = imgFile ? URL.createObjectURL(imgFile) : imgUrl;
+                const fallbackVid = vidFile ? URL.createObjectURL(vidFile) : directVidUrl;
+                catalog.unshift({
+                    id: Date.now(),
+                    title: title,
+                    type: type,
+                    genre: genre,
+                    cat: cat,
+                    rating: '9.7',
+                    saved: false,
+                    isSeries: type === 'TV Show',
+                    img: fallbackImg,
+                    video: fallbackVid
+                });
+                renderAll();
+                closeModal('uploadModal');
+                showToast(`Hubi inaad Supabase SQL ku dhex shubtay: ${err.message}`);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'PUBLISH NOW';
+            }
+        }
+
+        function downloadFile(title, videoUrl) {
+            const safeName = title.replace(/[^a-zA-Z0-9_-]/g, '_');
+            const a = document.createElement('a');
+            if (videoUrl) {
+                a.href = videoUrl;
+                a.target = '_blank';
+                a.download = `${safeName}.mp4`;
+                showToast(`Waxaa la soo dejinayaa: ${safeName}.mp4`);
+            } else {
+                const infoContent = [
+                    `VELORA STREAM DOWNLOAD`,
+                    `Title: ${title}`,
+                    `Quality: ${currentQuality}`,
+                    `Speed: ${currentSpeed}x`,
+                    `Status: Ready`
+                ].join('\n');
+                const blob = new Blob([infoContent], { type: 'application/octet-stream' });
+                a.href = URL.createObjectURL(blob);
+                a.download = `${safeName}_${currentQuality.replace(/\s+/g, '_')}.txt`;
+                showToast(`Waxaa la soo dejinayaa: ${a.download}`);
+            }
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => {
+                if (a.href.startsWith('blob:')) URL.revokeObjectURL(a.href);
+            }, 1500);
+        }
+
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 3400);
+        }
+
+        initHeroSlider();
+        buildIndividualGenreRows();
+        renderAll();
+        loadStreamsFromSupabase();
+        subscribeRealtimeStreams();
+    </script>
+</body>
+</html>
