@@ -2427,18 +2427,28 @@
 
         async function uploadFileToStorage(bucketName, file) {
             if (!file || !window.supabaseClient) return '';
-            const ext = file.name.split('.').pop();
-            const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
+            const rawExt = (file.name.split('.').pop() || '').toLowerCase();
+            const ext = rawExt.replace(/[^a-z0-9]/g, '').slice(0, 10) || 'bin';
+            const safeBase = (file.name.replace(/\\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 50) || 'upload');
+            const fileName = `${Date.now()}_${safeBase}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
             const { data, error } = await window.supabaseClient.storage
                 .from(bucketName)
-                .upload(fileName, file, { cacheControl: '3600', upsert: false });
+                .upload(fileName, file, {
+                    cacheControl: '3600',
+                    upsert: false,
+                    contentType: file.type || undefined
+                });
 
             if (error) {
-                throw error;
+                const detail = error.message || 'Storage upload failed';
+                throw new Error(`${bucketName} upload failed: ${detail}`);
             }
             const { data: pubData } = window.supabaseClient.storage
                 .from(bucketName)
                 .getPublicUrl(data.path);
+            if (!pubData || !pubData.publicUrl) {
+                throw new Error(`File waa la diray, laakiin public URL lagama helin bucket-ka ${bucketName}.`);
+            }
             return pubData.publicUrl;
         }
 
@@ -2538,9 +2548,13 @@
                 // Do not add temporary blob URLs: they disappear after leaving or refreshing the site.
                 const errorText = String(err?.message || err || '');
                 if (/bucket not found/i.test(errorText)) {
-                    showToast('Bucket-ka Supabase ma jiro. Fur storage-buckets-fix.sql oo ku orod Supabase SQL Editor, kadib mar kale isku day.');
-                } else if (/row-level security|permission denied|not allowed/i.test(errorText)) {
-                    showToast('Supabase Storage wuu jiraa, laakiin upload permission-ka ayaa xiran. Hubi Storage Policies.');
+                    showToast('Bucket-ka videos/posters lama helin. Ku orod VELORA-COMPLETE-SETUP.sql gudaha Supabase SQL Editor.');
+                } else if (/row-level security|permission denied|not allowed|unauthorized/i.test(errorText)) {
+                    showToast('Upload permission waa xiran yahay. Ku orod VELORA-COMPLETE-SETUP.sql, kadib hubi in SQL-gu guuleystay.');
+                } else if (/payload too large|file size|maximum allowed size|entity too large/i.test(errorText)) {
+                    showToast('Video-ga wuu ka weyn yahay xadka Storage-ka. Yaree cabbirka ama kordhi File size limit-ka Supabase.');
+                } else if (/failed to fetch|network|timeout/i.test(errorText)) {
+                    showToast('Internet-ka ayaa go’ay ama upload-ku waqtigiisa dhaafay. Hubi internet-ka oo mar kale isku day.');
                 } else {
                     showToast(`Filimka lama keydin: ${errorText}`);
                 }
